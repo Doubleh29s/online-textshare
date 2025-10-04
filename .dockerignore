@@ -1,0 +1,19 @@
+# 忽略虚拟环境
+venv/
+
+# 忽略 Python 缓存
+__pycache__/
+*.pyc
+
+# 忽略 IDE 和系统文件
+.idea/
+.vscode/
+.DS_Store
+
+# 忽略 Git 目录
+.git
+.gitignore
+
+# 忽略 Docker 文件
+Dockerfile
+.dockerignore

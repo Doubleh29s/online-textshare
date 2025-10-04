@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col s12 m6 offset-m3">
+    <div class="center card grey darken-2">
+      <div class="card-content white-text">
+        <span class="card-title">请输入访问密码</span>
+        {% if error %}<div class="red-text">{{ error }}</div>{% endif %}
+        <form method="post" action="{{ url_for('login') }}">
+          <div class="input-field">
+            <input type="password" name="password" id="password" required>
+            <label for="password">密码</label>
+          </div>
+          <button class="normal-btn waves-effect waves-light btn grey ">登录</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

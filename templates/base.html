@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>文本分享</title>
+  <!-- 本地Materialize CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', path='css/materialize.min.css') }}">
+  <!-- 自定义CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', path='css/custom.css') }}">
+</head>
+<body class="grey lighten-2">
+<nav class="grey darken-3 nav-wrapper">
+  <div class="container">
+    <a class="brand-logo" href="{{ url_for('dashboard') }}">文本分享</a>
+    {% if request.session.get('logged_in') %}
+    <a class="normal-btn logout waves-effect waves-light btn white-text right grey darken-1" href="{{ url_for('logout') }}">退出</a>
+    {% endif %}
+  </div>
+</nav>
+<div class="container">
+  {% block content %}{% endblock %}
+</div>
+<!-- 本地Materialize JS -->
+<script src="{{ url_for('static', path='js/materialize.min.js') }}"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    M.AutoInit();  // 初始化Materialize组件，如toast、模态等
+  });
+</script>
+</body>
+</html>

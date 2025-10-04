@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col s12">
+    <h5>文本列表</h5>
+    <a class="custom-btn waves-effect waves-light btn green right" href="{{ url_for('create_note_page') }}">➕ 新建文本</a>
+  </div>
+</div>
+<ul class="collection">
+{% for title, content in notes.items() %}
+  <li class="collection-item">
+    <a class="custom-btn waves-effect waves-light btn grey" href="{{ url_for('edit_note', title=title) }}">{{ title }}</a>
+    <a class="custom-btn secondary-content waves-effect waves-light btn-small red" href="{{ url_for('delete_note', title=title) }}" onclick="return confirm('确定要删除吗？');">删除</a>
+  </li>
+{% else %}
+  <li class="collection-item">暂无内容</li>
+{% endfor %}
+</ul>
+<a class="btn-flat blue-text right" href="{{ url_for('change_password_page') }}">🔑 修改访问密码</a>
+{% endblock %}
